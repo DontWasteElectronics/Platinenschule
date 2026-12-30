@@ -1,5 +1,5 @@
 // Offline-Speicher. Mit Netz kommt die neueste Fassung, ohne Netz oder bei langsamem Netz die gespeicherte
-const V="ps-1c9e8c70db",D=["./","faelle.js","manifest.json","icon.png"];
+const V="ps-d2017c88b4",D=["./","faelle.js","manifest.json","icon.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(D.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("ps-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;

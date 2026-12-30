@@ -38,6 +38,19 @@ input[type=checkbox]{accent-color:var(--acc)}
 .mp{flex:none;width:24px;height:24px;border-radius:50%;background:var(--g);color:var(--on);text-align:center;line-height:24px}
 .bl{max-width:88%;border-radius:18px;padding:12px 16px;margin-bottom:10px;white-space:pre-line}.bl.ich{margin-left:auto;background:var(--acc);color:var(--on)}.bl.bot{background:var(--box)}
 .ein{position:sticky;bottom:0;background:var(--bg);padding:10px 0 12px;display:flex;gap:8px}.ein input{margin:0}.ein button{flex:none;width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center}
+@media(hover:hover){button.card:hover,.ka:hover,.opt:hover,.chip:not(.on):hover{background:#35353A}.such:hover{border-color:var(--acc)}.btn:not(:disabled):hover{filter:brightness(1.08)}}
+@media(min-width:760px){main{max-width:760px;padding:32px 32px 56px}.kg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}#rh svg{max-height:150px}main>img,.card>img{max-height:70vh;object-fit:contain}}
+@media(min-width:1000px){
+main:has(>button.card+button.card+button.card),main:has(>.kg){max-width:1240px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:16px;align-items:stretch;align-content:start}
+main:has(>button.card+button.card+button.card)>*,main:has(>.kg)>*{grid-column:1/-1}
+main:has(>button.card+button.card+button.card)>button.card,main:has(>.kg)>button.card{grid-column:span 2}
+main:has(>button.card+button.card+button.card)>.btn.gross,main:has(>.kg)>.btn.gross{grid-column:span 3}
+main>button.card[data-a=ueb]{grid-column:1/-1!important}
+main:has(>.gross+.gross+.gross)>.gross{grid-column:span 2!important}
+main>div:has(>button.card+button.card+button.card)>:not(button.card){grid-column:1/-1}
+.kg{gap:14px}
+main>div:has(>button.card+button.card+button.card){display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+}
 input,textarea,select{font-size:16px!important}html{-webkit-text-size-adjust:100%}#druck{display:none}@page{size:A4;margin:0}@media print{body{background:#fff!important}body>*{display:none!important}body>#druck{display:block!important}}</style></head><body><main id="a"></main>
 <script>const MODULE=[];</script><script>// Inhalte. Nur ANHÄNGEN, nie umsortieren: der Fortschritt hängt an der Position.
 // k: Lernkarten [Stufe, Titel, Text, [Punkte], Merke]   q: Fragen [Stufe, Sicherheit, Frage, [richtig], [falsch], Erklärung]
